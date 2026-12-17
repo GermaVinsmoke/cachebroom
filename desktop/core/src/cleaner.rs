@@ -159,8 +159,17 @@ fn make_writable(folder: &Path, info: &Metadata) {
     }
 }
 
+/// Windows refuses to delete anything marked read-only, files and folders alike.
 #[cfg(windows)]
-fn make_writable(_: &Path, _: &Metadata) {}
+fn make_writable(path: &Path, info: &Metadata) {
+    let mut permissions = info.permissions();
+    if permissions.readonly() {
+        #[allow(clippy::permissions_set_readonly_false)]
+        permissions.set_readonly(false);
+        // If this fails, deleting fails too and is reported there.
+        let _ = fs::set_permissions(path, permissions);
+    }
+}
 
 #[cfg(unix)]
 fn remove_file_or_link(path: &Path, _: &Metadata) -> io::Result<()> {
@@ -173,12 +182,9 @@ fn remove_file_or_link(path: &Path, info: &Metadata) -> io::Result<()> {
     if info.file_type().is_symlink_dir() {
         return fs::remove_dir(path);
     }
-    // Windows refuses to delete read-only files, which is how Go stores modules.
-    if !info.file_type().is_symlink() && info.permissions().readonly() {
-        let mut permissions = info.permissions();
-        #[allow(clippy::permissions_set_readonly_false)]
-        permissions.set_readonly(false);
-        fs::set_permissions(path, permissions)?;
+    // Changing a link's permissions would change those of its target.
+    if !info.file_type().is_symlink() {
+        make_writable(path, info);
     }
     fs::remove_file(path)
 }
