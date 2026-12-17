@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CacheBroom</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1 id="total"></h1>
+        <p id="status" role="status"></p>
+      </div>
+      <button id="rescan" class="icon" title="Scan again" aria-label="Scan again"></button>
+      <details id="settings">
+        <summary class="icon" title="Settings" aria-label="Settings"></summary>
+        <div class="menu">
+          <label><input type="checkbox" id="login" /> Open at login</label>
+          <button id="quit">Quit CacheBroom</button>
+        </div>
+      </details>
+    </header>
+    <main id="list"></main>
+    <footer id="footer"></footer>
+  </body>
+</html>

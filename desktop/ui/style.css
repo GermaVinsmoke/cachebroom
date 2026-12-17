@@ -1,0 +1,93 @@
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#ffffff, #1f1f1f);
+  --text: light-dark(#1d1d1f, #ececec);
+  --muted: light-dark(#65656b, #a3a3a8);
+  --line: light-dark(#e3e3e6, #37373a);
+  --fill: light-dark(#ececef, #343437);
+  --accent: light-dark(#1f6feb, #4c93ff);
+  --danger: light-dark(#c9302c, #d9453f);
+  font: 14px/1.4 "Segoe UI Variable Text", "Segoe UI", Ubuntu, Cantarell, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--text);
+  cursor: default;
+  user-select: none;
+}
+
+h1, p { margin: 0; }
+h1 { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+button, summary { font: inherit; color: inherit; }
+button { border: 0; border-radius: 6px; padding: 6px 14px; background: var(--fill); }
+button:hover:not(:disabled) { filter: brightness(0.96); }
+button:disabled { opacity: 0.5; }
+button.primary { background: var(--accent); color: #fff; }
+button.danger { background: var(--danger); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input[type="checkbox"] { width: 16px; height: 16px; margin: 0; flex: none; accent-color: var(--accent); }
+
+svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+header { display: flex; gap: 4px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+header > div { flex: 1; }
+#status { color: var(--muted); }
+
+.icon { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 6px; background: none; list-style: none; }
+.icon::-webkit-details-marker { display: none; }
+.icon:hover { background: var(--fill); }
+.spinning svg { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .spinning svg { animation-duration: 4s; } }
+
+#settings { position: relative; }
+.menu {
+  position: absolute; right: 0; top: 36px; z-index: 1; width: max-content;
+  display: grid; gap: 4px; padding: 6px;
+  background: var(--background); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+}
+.menu label { display: flex; align-items: center; gap: 8px; padding: 6px 10px; }
+.menu button { background: none; text-align: left; padding: 6px 10px; }
+.menu button:hover { background: var(--fill); filter: none; }
+
+main { flex: 1; overflow-y: auto; padding: 6px 0; }
+main.locked { opacity: 0.5; pointer-events: none; }
+.empty { height: 100%; display: grid; place-items: center; color: var(--muted); }
+
+.group { display: flex; align-items: center; gap: 10px; padding: 7px 16px; }
+.group button { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 0; background: none; text-align: left; border-radius: 4px; }
+.group button > svg { color: var(--muted); }
+.group .body { flex: 1; min-width: 0; }
+.row { display: flex; justify-content: space-between; gap: 12px; }
+.row > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.size { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+progress { display: block; appearance: none; width: 100%; height: 3px; margin-top: 4px; border: 0; background: var(--fill); border-radius: 2px; overflow: hidden; }
+progress::-webkit-progress-bar { background: var(--fill); }
+progress::-webkit-progress-value { background: var(--accent); border-radius: 2px; }
+.chevron { width: 12px; height: 12px; transition: transform 0.12s; }
+[aria-expanded="true"] .chevron { transform: rotate(90deg); }
+
+.item { display: flex; align-items: flex-start; gap: 10px; padding: 4px 38px 4px 54px; font-size: 13px; }
+.item input { margin-top: 1px; }
+.item label { flex: 1; min-width: 0; }
+.note { color: var(--muted); font-size: 12px; }
+.item .icon { width: 22px; height: 22px; margin: -2px -28px 0 -4px; color: var(--muted); opacity: 0; }
+.item .icon svg { width: 14px; height: 14px; }
+.item:hover .icon, .item .icon:focus-visible { opacity: 1; }
+
+footer { padding: 14px 16px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+.actions { display: flex; gap: 8px; }
+.actions .push { margin-left: auto; }
+.warning { display: flex; gap: 8px; color: var(--muted); }
+.outcome { display: flex; gap: 8px; align-items: flex-start; user-select: text; }
+.outcome > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.outcome .icon { width: 22px; height: 22px; }

@@ -1,0 +1,8 @@
+.DS_Store
+.build/
+dist/
+target/
+desktop/app/gen/
+
+# Drafts of launch posts. Not part of the project.
+/launch/

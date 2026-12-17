@@ -1,0 +1,889 @@
+{
+  "about": [
+    "Cache locations shared by the macOS app and the Linux and Windows app.",
+    "Paths are relative to the home folder. * matches within one folder name.",
+    "Point at the narrowest folder that is only cache. See CONTRIBUTING.md."
+  ],
+  "groups": [
+    {
+      "name": "npm",
+      "icon": "package",
+      "items": [
+        {
+          "name": "Package downloads",
+          "safety": "safe",
+          "paths": { "macos": [".npm/_cacache"], "linux": [".npm/_cacache"], "windows": ["AppData/Local/npm-cache/_cacache"] }
+        },
+        {
+          "name": "npx packages",
+          "safety": "safe",
+          "paths": { "macos": [".npm/_npx"], "linux": [".npm/_npx"], "windows": ["AppData/Local/npm-cache/_npx"] }
+        },
+        {
+          "name": "Logs",
+          "safety": "safe",
+          "paths": { "macos": [".npm/_logs"], "linux": [".npm/_logs"], "windows": ["AppData/Local/npm-cache/_logs"] }
+        }
+      ]
+    },
+    {
+      "name": "Yarn",
+      "icon": "package",
+      "items": [
+        {
+          "name": "Package downloads",
+          "safety": "safe",
+          "paths": {
+            "macos": ["Library/Caches/Yarn", ".yarn/berry/cache", ".cache/yarn"],
+            "linux": [".cache/yarn", ".yarn/berry/cache"],
+            "windows": ["AppData/Local/Yarn/Cache", "AppData/Local/Yarn/Berry/cache"]
+          }
+        }
+      ]
+    },
+    {
+      "name": "pnpm",
+      "icon": "package",
+      "items": [
+        {
+          "name": "Package store",
+          "safety": "safe",
+          "paths": {
+            "macos": ["Library/pnpm/store", ".pnpm-store", ".local/share/pnpm/store"],
+            "linux": [".local/share/pnpm/store", ".pnpm-store"],
+            "windows": ["AppData/Local/pnpm/store"]
+          }
+        },
+        {
+          "name": "Package metadata",
+          "safety": "safe",
+          "paths": {
+            "macos": ["Library/Caches/pnpm", ".cache/pnpm"],
+            "linux": [".cache/pnpm"],
+            "windows": ["AppData/Local/pnpm-cache"]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bun",
+      "icon": "package",
+      "items": [
+        {
+          "name": "Package downloads",
+          "safety": "safe",
+          "paths": { "macos": [".bun/install/cache"], "linux": [".bun/install/cache"], "windows": [".bun/install/cache"] }
+        }
+      ]
+    },
+    {
+      "name": "Deno",
+      "icon": "package",
+      "items": [
+        {
+          "name": "Modules",
+          "safety": "safe",
+          "paths": {
+            "macos": [
+              "Library/Caches/deno/deps",
+              "Library/Caches/deno/remote",
+              "Library/Caches/deno/npm",
+              "Library/Caches/deno/gen"
+            ],
+            "linux": [".cache/deno/deps", ".cache/deno/remote", ".cache/deno/npm", ".cache/deno/gen"],
+            "windows": [
+              "AppData/Local/deno/deps",
+              "AppData/Local/deno/remote",
+              "AppData/Local/deno/npm",
+              "AppData/Local/deno/gen"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Node.js tools",
+      "icon": "tool",
+      "items": [
+        {
+          "name": "node-gyp headers",
+          "safety": "safe",
+          "paths": {
+            "macos": ["Library/Caches/node-gyp", ".node-gyp"],
+            "linux": [".cache/node-gyp", ".node-gyp"],
+            "windows": ["AppData/Local/node-gyp/Cache"]
+          }
+        },
+        {
+          "name": "Corepack",
+          "safety": "safe",
+          "paths": { "macos": [".cache/node"], "linux": [".cache/node"], "windows": ["AppData/Local/node/corepack"] }
+        },
+        {
+          "name": "TypeScript type downloads",
+          "safety": "safe",
+          "paths": {
+            "macos": ["Library/Caches/typescript"],
+            "linux": [".cache/typescript"],
+            "windows": ["AppData/Local/Microsoft/TypeScript"]
+          }
+        },
+        {
+          "name": "Electron downloads",
+          "safety": "safe",
+          "paths": {
+            "macos": ["Library/Caches/electron", "Library/Caches/electron-builder"],
+            "linux": [".cache/electron", ".cache/electron-builder"],
+            "windows": ["AppData/Local/electron/Cache", "AppData/Local/electron-builder/Cache"]
+          }
+        },
+        {
+          "name": "Turborepo",
+          "safety": "safe",
+          "paths": { "macos": ["Library/Caches/turborepo"], "linux": [".cache/turborepo"] }
+        },
+        {
+          "name": "Prisma engines",
+          "safety": "safe",
+          "paths": { "macos": [".cache/prisma"], "linux": [".cache/prisma"], "windows": [".cache/prisma"] }
+        }
+      ]
+    },
+    {
+      "name": "Browser testing",
+      "icon": "browser",
+      "items": [
+        {
+          "name": "Playwright browsers",
+          "safety": "care",
+          "note": "Browsers must be installed again before tests can run.",
+          "paths": {
+            "macos": ["Library/Caches/ms-playwright"],
+            "linux": [".cache/ms-playwright"],
+            "windows": ["AppData/Local/ms-playwright"]
+          }
+        },
+        {
+          "name": "Puppeteer browsers",
+          "safety": "care",
+          "note": "Browsers must be installed again before tests can run.",
+          "paths": { "macos": [".cache/puppeteer"], "linux": [".cache/puppeteer"], "windows": [".cache/puppeteer"] }
+        },
+        {
+          "name": "Cypress app",
+          "safety": "care",
+          "note": "Browsers must be installed again before tests can run.",
+          "paths": {
+            "macos": ["Library/Caches/Cypress"],
+            "linux": [".cache/Cypress"],
+            "windows": ["AppData/Local/Cypress/Cache"]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Python",
+      "icon": "code",
+      "items": [
+        {
+          "name": "pip downloads",
+          "safety": "safe",
+          "paths": {
+            "macos": ["Library/Caches/pip", ".cache/pip"],
+            "linux": [".cache/pip"],
+            "windows": ["AppData/Local/pip/Cache"]
+          }
+        },
+        {
+          "name": "uv packages",
+          "safety": "safe",
+          "paths": { "macos": [".cache/uv", "Library/Caches/uv"], "linux": [".cache/uv"], "windows": ["AppData/Local/uv/cache"] }
+        },
+        {
+          "name": "Poetry downloads",
+          "safety": "safe",
+          "paths": {
+            "macos": ["Library/Caches/pypoetry/cache", "Library/Caches/pypoetry/artifacts"],
+            "linux": [".cache/pypoetry/cache", ".cache/pypoetry/artifacts"],
+            "windows": ["AppData/Local/pypoetry/Cache/cache", "AppData/Local/pypoetry/Cache/artifacts"]
+          }
+        },
+        {
+          "name": "Pipenv downloads",
+          "safety": "safe",
+          "paths": {
+            "macos": ["Library/Caches/pipenv"],
+            "linux": [".cache/pipenv"],
+            "windows": ["AppData/Local/pipenv/pipenv/Cache"]
+          }
+        },
+        {
+          "name": "pre-commit hooks",
+          "safety": "safe",
+          "paths": { "macos": [".cache/pre-commit"], "linux": [".cache/pre-commit"], "windows": [".cache/pre-commit"] }
+        },
+        { "name": "Compiled bytecode", "safety": "safe", "paths": {"macos": ["Library/Caches/com.apple.python"]} },
+        {
+          "name": "Conda packages",
+          "safety": "safe",
+          "paths": {
+            "macos": ["miniconda3/pkgs", "anaconda3/pkgs", "miniforge3/pkgs", ".conda/pkgs"],
+            "linux": ["miniconda3/pkgs", "anaconda3/pkgs", "miniforge3/pkgs", ".conda/pkgs"],
+            "windows": ["miniconda3/pkgs", "anaconda3/pkgs", "miniforge3/pkgs", ".conda/pkgs"]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hugging Face",
+      "icon": "model",
+      "items": [
+        {
+          "name": "Hugging Face models",
+          "safety": "care",
+          "note": "Downloaded models and datasets. Large to fetch again.",
+          "paths": {
+            "macos": [".cache/huggingface/hub"],
+            "linux": [".cache/huggingface/hub"],
+            "windows": [".cache/huggingface/hub"]
+          }
+        },
+        {
+          "name": "Hugging Face datasets",
+          "safety": "care",
+          "note": "Downloaded models and datasets. Large to fetch again.",
+          "paths": {
+            "macos": [".cache/huggingface/datasets"],
+            "linux": [".cache/huggingface/datasets"],
+            "windows": [".cache/huggingface/datasets"]
+          }
+        },
+        {
+          "name": "Transfer chunks",
+          "safety": "safe",
+          "paths": {
+            "macos": [".cache/huggingface/xet"],
+            "linux": [".cache/huggingface/xet"],
+            "windows": [".cache/huggingface/xet"]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PyTorch",
+      "icon": "model",
+      "items": [
+        {
+          "name": "PyTorch models",
+          "safety": "care",
+          "note": "Downloaded models and datasets. Large to fetch again.",
+          "paths": { "macos": [".cache/torch"], "linux": [".cache/torch"], "windows": [".cache/torch"] }
+        }
+      ]
+    },
+    {
+      "name": "Claude",
+      "icon": "spark",
+      "apps": { "macos": ["com.anthropic.claudefordesktop"], "windows": ["Claude.exe"] },
+      "items": [
+        {
+          "name": "Claude Code logs",
+          "safety": "safe",
+          "paths": {
+            "macos": ["Library/Caches/claude-cli-nodejs"],
+            "linux": [".cache/claude-cli-nodejs"],
+            "windows": ["AppData/Local/claude-cli-nodejs/Cache"]
+          }
+        },
+        {
+          "name": "Claude Code cache",
+          "safety": "safe",
+          "paths": {
+            "macos": [".claude/cache", ".cache/claude", "Library/Caches/claude-hostloop-plugins"],
+            "linux": [".claude/cache", ".cache/claude"],
+            "windows": [".claude/cache"]
+          }
+        },
+        {
+          "name": "Desktop app cache",
+          "safety": "safe",
+          "paths": { "macos": ["Library/Caches/com.anthropic.claudefordesktop"] },
+          "chromium": { "macos": ["Claude"], "windows": ["Claude"] }
+        },
+        {
+          "name": "Desktop app updates",
+          "safety": "safe",
+          "paths": { "macos": ["Library/Caches/com.anthropic.claudefordesktop.ShipIt"] }
+        }
+      ]
+    },
+    {
+      "name": "Codex",
+      "icon": "spark",
+      "apps": { "macos": ["com.openai.codex"] },
+      "items": [
+        {
+          "name": "Desktop app cache",
+          "safety": "safe",
+          "paths": { "macos": ["Library/Caches/com.openai.codex"] },
+          "chromium": { "macos": ["Codex"] }
+        },
+        {
+          "name": "Codex runtimes",
+          "safety": "care",
+          "note": "Tools Codex runs code with. It has to download them again.",
+          "paths": {
+            "macos": [".cache/codex-runtimes"],
+            "linux": [".cache/codex-runtimes"],
+            "windows": [".cache/codex-runtimes"]
+          }
+        }
+      ]
+    },
+    {
+      "name": "OpenCode",
+      "icon": "spark",
+      "items": [
+        {
+          "name": "Cache",
+          "safety": "safe",
+          "paths": { "macos": [".cache/opencode"], "linux": [".cache/opencode"], "windows": [".cache/opencode"] }
+        }
+      ]
+    },
+    {
+      "name": "Go",
+      "icon": "tool",
+      "items": [
+        {
+          "name": "Build cache",
+          "safety": "safe",
+          "paths": { "macos": ["Library/Caches/go-build"], "linux": [".cache/go-build"], "windows": ["AppData/Local/go-build"] }
+        },
+        {
+          "name": "Modules",
+          "safety": "safe",
+          "paths": { "macos": ["go/pkg/mod"], "linux": ["go/pkg/mod"], "windows": ["go/pkg/mod"] }
+        },
+        {
+          "name": "goimports, gopls, golangci-lint",
+          "safety": "safe",
+          "paths": {
+            "macos": ["Library/Caches/goimports", "Library/Caches/gopls", "Library/Caches/golangci-lint"],
+            "linux": [".cache/goimports", ".cache/gopls", ".cache/golangci-lint"],
+            "windows": ["AppData/Local/goimports", "AppData/Local/gopls", "AppData/Local/golangci-lint"]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rust",
+      "icon": "tool",
+      "items": [
+        {
+          "name": "Crate registry",
+          "safety": "safe",
+          "paths": { "macos": [".cargo/registry"], "linux": [".cargo/registry"], "windows": [".cargo/registry"] }
+        },
+        {
+          "name": "Git dependencies",
+          "safety": "safe",
+          "paths": { "macos": [".cargo/git"], "linux": [".cargo/git"], "windows": [".cargo/git"] }
+        }
+      ]
+    },
+    {
+      "name": "Gradle",
+      "icon": "tool",
+      "items": [
+        {
+          "name": "Dependencies and build cache",
+          "safety": "safe",
+          "paths": { "macos": [".gradle/caches"], "linux": [".gradle/caches"], "windows": [".gradle/caches"] }
+        },
+        {
+          "name": "Daemon logs",
+          "safety": "safe",
+          "paths": { "macos": [".gradle/daemon"], "linux": [".gradle/daemon"], "windows": [".gradle/daemon"] }
+        },
+        {
+          "name": "Wrapper downloads",
+          "safety": "safe",
+          "paths": {
+            "macos": [".gradle/wrapper/dists"],
+            "linux": [".gradle/wrapper/dists"],
+            "windows": [".gradle/wrapper/dists"]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Maven",
+      "icon": "tool",
+      "items": [
+        {
+          "name": "Maven local repository",
+          "safety": "care",
+          "note": "Also holds anything you added with “mvn install”.",
+          "paths": { "macos": [".m2/repository"], "linux": [".m2/repository"], "windows": [".m2/repository"] }
+        }
+      ]
+    },
+    {
+      "name": "Scala",
+      "icon": "tool",
+      "items": [
+        {
+          "name": "Coursier",
+          "safety": "safe",
+          "paths": {
+            "macos": ["Library/Caches/Coursier"],
+            "linux": [".cache/coursier"],
+            "windows": ["AppData/Local/Coursier/cache"]
+          }
+        },
+        {
+          "name": "Ivy",
+          "safety": "safe",
+          "paths": { "macos": [".ivy2/cache"], "linux": [".ivy2/cache"], "windows": [".ivy2/cache"] }
+        }
+      ]
+    },
+    {
+      "name": "Ruby",
+      "icon": "tool",
+      "items": [
+        {
+          "name": "Bundler",
+          "safety": "safe",
+          "paths": { "macos": [".bundle/cache"], "linux": [".bundle/cache"], "windows": [".bundle/cache"] }
+        }
+      ]
+    },
+    {
+      "name": "PHP Composer",
+      "icon": "package",
+      "items": [
+        {
+          "name": "Package downloads",
+          "safety": "safe",
+          "paths": {
+            "macos": ["Library/Caches/composer", ".composer/cache"],
+            "linux": [".cache/composer", ".composer/cache"],
+            "windows": ["AppData/Local/Composer"]
+          }
+        }
+      ]
+    },
+    {
+      "name": ".NET",
+      "icon": "package",
+      "items": [
+        {
+          "name": "NuGet packages",
+          "safety": "safe",
+          "paths": { "macos": [".nuget/packages"], "linux": [".nuget/packages"], "windows": [".nuget/packages"] }
+        },
+        {
+          "name": "NuGet web cache",
+          "safety": "safe",
+          "paths": {
+            "macos": [".local/share/NuGet/http-cache"],
+            "linux": [".local/share/NuGet/http-cache"],
+            "windows": ["AppData/Local/NuGet/v3-cache"]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dart and Flutter",
+      "icon": "package",
+      "items": [
+        {
+          "name": "Pub packages",
+          "safety": "safe",
+          "paths": {
+            "macos": [".pub-cache/hosted", ".pub-cache/git"],
+            "linux": [".pub-cache/hosted", ".pub-cache/git"],
+            "windows": ["AppData/Local/Pub/Cache/hosted", "AppData/Local/Pub/Cache/git"]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bazel",
+      "icon": "tool",
+      "items": [
+        {
+          "name": "Bazelisk downloads",
+          "safety": "safe",
+          "paths": { "macos": ["Library/Caches/bazelisk"], "linux": [".cache/bazelisk"], "windows": ["AppData/Local/bazelisk"] }
+        },
+        {
+          "name": "Build and repository cache",
+          "safety": "safe",
+          "paths": { "macos": [".cache/bazel"], "linux": [".cache/bazel"] }
+        }
+      ]
+    },
+    {
+      "name": "Nix",
+      "icon": "snow",
+      "items": [
+        {
+          "name": "Evaluation and download cache",
+          "safety": "safe",
+          "paths": { "macos": [".cache/nix"], "linux": [".cache/nix"] }
+        }
+      ]
+    },
+    {
+      "name": "Homebrew",
+      "icon": "package",
+      "items": [
+        {
+          "name": "Downloads",
+          "safety": "safe",
+          "paths": { "macos": ["Library/Caches/Homebrew"], "linux": [".cache/Homebrew"] }
+        }
+      ]
+    },
+    {
+      "name": "GitHub",
+      "icon": "branch",
+      "items": [
+        {
+          "name": "GitHub CLI",
+          "safety": "safe",
+          "paths": { "macos": [".cache/gh"], "linux": [".cache/gh"], "windows": ["AppData/Local/GitHub CLI"] }
+        },
+        {
+          "name": "act (local Actions)",
+          "safety": "safe",
+          "paths": {
+            "macos": [".cache/act", ".cache/actcache"],
+            "linux": [".cache/act", ".cache/actcache"],
+            "windows": [".cache/act", ".cache/actcache"]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Xcode",
+      "icon": "tool",
+      "apps": { "macos": ["com.apple.dt.Xcode"] },
+      "items": [
+        { "name": "Derived data", "safety": "safe", "paths": {"macos": ["Library/Developer/Xcode/DerivedData"]} },
+        { "name": "Simulator caches", "safety": "safe", "paths": {"macos": ["Library/Developer/CoreSimulator/Caches"]} },
+        { "name": "Xcode cache", "safety": "safe", "paths": {"macos": ["Library/Caches/com.apple.dt.Xcode"]} },
+        { "name": "Swift packages", "safety": "safe", "paths": {"macos": ["Library/Caches/org.swift.swiftpm"]} },
+        {
+          "name": "Xcode device support",
+          "safety": "care",
+          "note": "Copied from each device again the next time you connect it.",
+          "paths": { "macos": ["Library/Developer/Xcode/* DeviceSupport"] }
+        }
+      ]
+    },
+    {
+      "name": "CocoaPods",
+      "icon": "package",
+      "items": [{"name": "Pods", "safety": "safe", "paths": {"macos": ["Library/Caches/CocoaPods"]}}]
+    },
+    {
+      "name": "VS Code",
+      "icon": "editor",
+      "apps": { "macos": ["com.microsoft.VSCode"], "linux": ["code"], "windows": ["Code.exe"] },
+      "items": [
+        {
+          "name": "Extension installers",
+          "safety": "safe",
+          "paths": {
+            "macos": ["Library/Application Support/Code/CachedExtensionVSIXs"],
+            "linux": [".config/Code/CachedExtensionVSIXs"],
+            "windows": ["AppData/Roaming/Code/CachedExtensionVSIXs"]
+          }
+        },
+        { "name": "App updates", "safety": "safe", "paths": {"macos": ["Library/Caches/com.microsoft.VSCode.ShipIt"]} },
+        {
+          "name": "App cache",
+          "safety": "safe",
+          "paths": { "macos": ["Library/Caches/com.microsoft.VSCode"] },
+          "chromium": { "macos": ["Code"], "linux": ["Code"], "windows": ["Code"] }
+        }
+      ]
+    },
+    {
+      "name": "Cursor",
+      "icon": "editor",
+      "apps": { "macos": ["Cursor"], "linux": ["cursor"], "windows": ["Cursor.exe"] },
+      "items": [
+        {
+          "name": "App cache",
+          "safety": "safe",
+          "chromium": { "macos": ["Cursor"], "linux": ["Cursor"], "windows": ["Cursor"] }
+        }
+      ]
+    },
+    {
+      "name": "JetBrains IDEs",
+      "icon": "editor",
+      "apps": {
+        "macos": [
+          "com.jetbrains.intellij",
+          "com.jetbrains.intellij.ce",
+          "com.jetbrains.pycharm",
+          "com.jetbrains.WebStorm",
+          "com.jetbrains.goland"
+        ],
+        "linux": ["idea", "pycharm", "webstorm", "goland"],
+        "windows": ["idea64.exe", "pycharm64.exe", "webstorm64.exe", "goland64.exe"]
+      },
+      "items": [
+        {
+          "name": "Indexes and caches",
+          "safety": "safe",
+          "paths": {
+            "macos": ["Library/Caches/JetBrains/*20*/caches", "Library/Caches/JetBrains/*20*/index"],
+            "linux": [".cache/JetBrains/*20*/caches", ".cache/JetBrains/*20*/index"],
+            "windows": ["AppData/Local/JetBrains/*20*/caches", "AppData/Local/JetBrains/*20*/index"]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Android Studio",
+      "icon": "editor",
+      "apps": { "macos": ["com.google.android.studio"], "linux": ["studio"], "windows": ["studio64.exe"] },
+      "items": [
+        {
+          "name": "Indexes and caches",
+          "safety": "safe",
+          "paths": {
+            "macos": ["Library/Caches/Google/AndroidStudio*/caches", "Library/Caches/Google/AndroidStudio*/index"],
+            "linux": [".cache/Google/AndroidStudio*/caches", ".cache/Google/AndroidStudio*/index"],
+            "windows": ["AppData/Local/Google/AndroidStudio*/caches", "AppData/Local/Google/AndroidStudio*/index"]
+          }
+        },
+        {
+          "name": "SDK downloads",
+          "safety": "safe",
+          "paths": { "macos": [".android/cache"], "linux": [".android/cache"], "windows": [".android/cache"] }
+        }
+      ]
+    },
+    {
+      "name": "Google Chrome",
+      "icon": "globe",
+      "apps": { "macos": ["com.google.Chrome"], "linux": ["chrome"], "windows": ["chrome.exe"] },
+      "items": [
+        {
+          "name": "Web cache",
+          "safety": "safe",
+          "paths": {
+            "macos": ["Library/Caches/Google/Chrome", "Library/Caches/Google/Chrome-headless"],
+            "linux": [".cache/google-chrome"],
+            "windows": [
+              "AppData/Local/Google/Chrome/User Data/*/Cache",
+              "AppData/Local/Google/Chrome/User Data/*/Code Cache",
+              "AppData/Local/Google/Chrome/User Data/*/GPUCache"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chromium",
+      "icon": "globe",
+      "apps": { "macos": ["org.chromium.Chromium"], "linux": ["chromium"] },
+      "items": [
+        {
+          "name": "Web cache",
+          "safety": "safe",
+          "paths": {
+            "macos": ["Library/Caches/Chromium"],
+            "linux": [".cache/chromium"],
+            "windows": [
+              "AppData/Local/Chromium/User Data/*/Cache",
+              "AppData/Local/Chromium/User Data/*/Code Cache",
+              "AppData/Local/Chromium/User Data/*/GPUCache"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Firefox",
+      "icon": "globe",
+      "apps": { "macos": ["org.mozilla.firefox"], "linux": ["firefox"], "windows": ["firefox.exe"] },
+      "items": [
+        {
+          "name": "Web cache",
+          "safety": "safe",
+          "paths": {
+            "macos": ["Library/Caches/Firefox", "Library/Caches/Mozilla"],
+            "linux": [".cache/mozilla"],
+            "windows": ["AppData/Local/Mozilla/Firefox/Profiles/*/cache2"]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Microsoft Edge",
+      "icon": "globe",
+      "apps": { "macos": ["com.microsoft.edgemac"], "linux": ["msedge"], "windows": ["msedge.exe"] },
+      "items": [
+        {
+          "name": "Web cache",
+          "safety": "safe",
+          "paths": {
+            "macos": ["Library/Caches/Microsoft Edge"],
+            "linux": [".cache/microsoft-edge"],
+            "windows": [
+              "AppData/Local/Microsoft/Edge/User Data/*/Cache",
+              "AppData/Local/Microsoft/Edge/User Data/*/Code Cache",
+              "AppData/Local/Microsoft/Edge/User Data/*/GPUCache"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Brave",
+      "icon": "globe",
+      "apps": { "macos": ["com.brave.Browser"], "linux": ["brave"], "windows": ["brave.exe"] },
+      "items": [
+        {
+          "name": "Web cache",
+          "safety": "safe",
+          "paths": {
+            "macos": ["Library/Caches/BraveSoftware"],
+            "linux": [".cache/BraveSoftware"],
+            "windows": [
+              "AppData/Local/BraveSoftware/Brave-Browser/User Data/*/Cache",
+              "AppData/Local/BraveSoftware/Brave-Browser/User Data/*/Code Cache",
+              "AppData/Local/BraveSoftware/Brave-Browser/User Data/*/GPUCache"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Arc",
+      "icon": "globe",
+      "apps": { "macos": ["company.thebrowser.Browser"] },
+      "items": [{"name": "Web cache", "safety": "safe", "paths": {"macos": ["Library/Caches/Arc"]}}]
+    },
+    {
+      "name": "Graphics",
+      "icon": "display",
+      "items": [
+        {
+          "name": "Shader cache",
+          "safety": "safe",
+          "paths": {
+            "linux": [".cache/mesa_shader_cache", ".cache/mesa_shader_cache_db", ".cache/nvidia"],
+            "windows": ["AppData/Local/D3DSCache", "AppData/Local/NVIDIA/DXCache"]
+          }
+        },
+        { "name": "Image thumbnails", "safety": "safe", "paths": {"linux": [".cache/thumbnails"]} }
+      ]
+    }
+  ],
+  "chromium": {
+    "roots": { "macos": "Library/Application Support", "linux": ".config", "windows": "AppData/Roaming" },
+    "folders": [
+      "Cache",
+      "Code Cache",
+      "GPUCache",
+      "DawnCache",
+      "DawnGraphiteCache",
+      "DawnWebGPUCache",
+      "CachedData",
+      "CachedExtensionVSIXs"
+    ]
+  },
+  "discovery": {
+    "roots": { "macos": ["Library/Caches", ".cache"], "linux": [".cache"], "windows": [".cache"] },
+    "ignore": {
+      "macos": [
+        "com.apple.*",
+        "AMSDataMigratorTool",
+        "Animoji",
+        "CloudKit",
+        "FamilyCircle",
+        "GameKit",
+        "GeoServices",
+        "JetPackResourceBundles",
+        "MiniLauncher",
+        "PassKit",
+        "SiriTTS",
+        "askpermissiond"
+      ],
+      "linux": ["dconf", "ibus*"],
+      "windows": []
+    }
+  },
+  "protected": {
+    "all": [
+      "Documents",
+      "Desktop",
+      "Downloads",
+      "Pictures",
+      "Movies",
+      "Music",
+      "Videos",
+      "OneDrive",
+      ".cache",
+      ".cache/huggingface",
+      ".config",
+      ".ssh",
+      ".gnupg",
+      ".aws",
+      ".azure",
+      ".kube",
+      ".docker",
+      ".local/share",
+      ".local/bin",
+      ".claude/projects",
+      ".codex",
+      ".cargo/bin",
+      ".bun/bin",
+      ".gradle/jdks",
+      ".m2/settings.xml",
+      "go/bin",
+      "go/src",
+      ".ollama"
+    ],
+    "macos": [
+      "Applications",
+      "Library/Caches",
+      "Library/Application Support",
+      "Library/Developer/Xcode",
+      "Library/Developer/CoreSimulator",
+      "Library/Preferences",
+      "Library/Keychains",
+      "Library/Containers",
+      "Library/pnpm",
+      ".npm",
+      "Library/Caches/pypoetry/virtualenvs",
+      "Library/Caches/deno/location_data"
+    ],
+    "linux": [".npm", ".mozilla", ".var", "snap", ".cache/pypoetry/virtualenvs", ".cache/deno/location_data"],
+    "windows": [
+      "AppData/Local",
+      "AppData/Roaming",
+      "AppData/LocalLow",
+      "AppData/Local/pnpm",
+      "AppData/Local/Yarn/Data",
+      "AppData/Local/Microsoft",
+      "AppData/Local/Programs",
+      "AppData/Local/Packages",
+      "AppData/Local/JetBrains/Toolbox",
+      "AppData/Local/pypoetry/Cache/virtualenvs",
+      "AppData/Local/deno/location_data",
+      "AppData/Local/Google/Chrome/User Data/Default",
+      "AppData/Local/Microsoft/Edge/User Data/Default"
+    ]
+  }
+}
