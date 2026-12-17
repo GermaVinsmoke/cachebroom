@@ -53,4 +53,4 @@ jobs:
       - run: rustup toolchain install stable --profile minimal && rustup default stable
       - run: cargo test --locked
       - run: npx --yes @tauri-apps/cli@2 build --bundles ${{ matrix.bundles }}
-      - run: find target/release/bundle -type f \( -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' -o -name '*-setup.exe' \) -exec gh release upload "$TAG" {} +
+      - run: find target/release/bundle -type f \( -name 'CacheBroom*.deb' -o -name 'CacheBroom*.rpm' -o -name 'CacheBroom*.AppImage' -o -name 'CacheBroom*-setup.exe' \) -exec gh release upload "$TAG" {} +

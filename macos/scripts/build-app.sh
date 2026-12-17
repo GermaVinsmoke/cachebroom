@@ -1,18 +1,23 @@
 #!/bin/zsh
 # Builds dist/CacheBroom.app. With --install, also copies it to /Applications and starts it.
-# UNIVERSAL=1 builds for both Apple silicon and Intel, which needs full Xcode.
+# UNIVERSAL=1 builds for both Apple silicon and Intel.
 # VERSION sets the version number.
 set -euo pipefail
 cd "${0:A:h}/.."
 
-flags=(-c release --product CacheBroom)
-[[ "${UNIVERSAL:-}" == 1 ]] && flags+=(--arch arm64 --arch x86_64)
-swift build "${flags[@]}"
+# One build per processor, joined below. Swift's own multi-processor build cannot embed catalog.json.
+[[ "${UNIVERSAL:-}" == 1 ]] && processors=(arm64 x86_64) || processors=("$(uname -m)")
+programs=()
+for processor in $processors; do
+  flags=(-c release --product CacheBroom --arch "$processor")
+  swift build "${flags[@]}"
+  programs+=("$(swift build "${flags[@]}" --show-bin-path)/CacheBroom")
+done
 app="dist/CacheBroom.app"
 rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp ../desktop/app/icons/icon.icns "$app/Contents/Resources/AppIcon.icns"
-cp "$(swift build "${flags[@]}" --show-bin-path)/CacheBroom" "$app/Contents/MacOS/CacheBroom"
+lipo -create $programs -output "$app/Contents/MacOS/CacheBroom"
 
 # LSUIElement keeps the app in the menu bar only: no Dock icon, no app switcher entry.
 cat > "$app/Contents/Info.plist" <<PLIST
